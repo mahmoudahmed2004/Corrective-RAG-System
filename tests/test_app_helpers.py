@@ -19,15 +19,12 @@ class FakeUpload:
         return self._value
 
 
-def test_secret_wins_over_manual_key():
-    assert (
-        resolve_api_key({"GEMINI_API_KEY": " secret "}, "manual")
-        == "secret"
-    )
+def test_secret_key_is_trimmed():
+    assert resolve_api_key({"GEMINI_API_KEY": " secret "}) == "secret"
 
 
-def test_manual_key_is_used_when_secret_is_missing():
-    assert resolve_api_key({}, " manual ") == "manual"
+def test_missing_secret_returns_empty_string():
+    assert resolve_api_key({}) == ""
 
 
 def test_uploaded_names_are_sanitized(tmp_path):

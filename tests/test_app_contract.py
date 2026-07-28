@@ -43,3 +43,12 @@ def test_answer_is_rendered_outside_collapsed_status_container():
             and node.func.id == "render_assistant_result"
         ]
         assert not nested_calls
+
+
+def test_gemini_key_is_secret_only():
+    source = APP_PATH.read_text(encoding="utf-8")
+
+    assert '"Gemini API key"' not in source
+    assert "manual_key" not in source
+    assert "resolve_api_key(configured_secrets())" in source
+    assert "Add GEMINI_API_KEY to .streamlit/secrets.toml" in source

@@ -374,22 +374,15 @@ st.caption(
 with st.sidebar:
     st.markdown("## Knowledge desk")
     st.caption("Your files stay in a temporary session workspace.")
-    secrets = configured_secrets()
-    has_secret = bool(str(secrets.get("GEMINI_API_KEY", "")).strip())
-    manual_key = st.text_input(
-        "Gemini API key",
-        type="password",
-        disabled=has_secret,
-        help=(
-            "A Streamlit Secret is already configured."
-            if has_secret
-            else "The key is kept only in this session."
-        ),
-    )
     model_name = st.text_input(
         "Gemini model",
         value=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
     )
+    if not resolve_api_key(configured_secrets()):
+        st.warning(
+            "Add GEMINI_API_KEY to .streamlit/secrets.toml, then restart "
+            "the app to enable questions."
+        )
     uploads = st.file_uploader(
         "Course files",
         type=["pdf", "docx", "txt", "csv"],
@@ -413,7 +406,7 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-api_key = resolve_api_key(configured_secrets(), manual_key)
+api_key = resolve_api_key(configured_secrets())
 ready = bool(st.session_state.retriever is not None and api_key)
 
 st.markdown("### Try an example")
@@ -449,7 +442,10 @@ st.session_state.pending_question = None
 
 if question:
     if not ready:
-        st.warning("Process course files and configure a Gemini API key first.")
+        st.warning(
+            "Process course files and add GEMINI_API_KEY to "
+            ".streamlit/secrets.toml first."
+        )
     else:
         st.session_state.messages.append(
             {"role": "user", "content": question}

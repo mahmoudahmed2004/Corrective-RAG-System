@@ -19,12 +19,10 @@ class UploadedFile(Protocol):
 
 def resolve_api_key(
     secrets: Mapping[str, Any],
-    manual_key: str,
 ) -> str:
-    """Prefer a configured Streamlit secret over a manually entered key."""
+    """Return the Gemini key configured in Streamlit secrets."""
 
-    secret_key = str(secrets.get("GEMINI_API_KEY", "")).strip()
-    return secret_key or manual_key.strip()
+    return str(secrets.get("GEMINI_API_KEY", "")).strip()
 
 
 def save_uploaded_files(
