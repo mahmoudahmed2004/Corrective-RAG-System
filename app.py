@@ -110,14 +110,36 @@ st.markdown(
         border-radius: 14px;
     }
 
-    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
+    [data-testid="stSidebarContent"] {
+        padding-top: 1.5rem;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
+        background: #0d1527;
+        border: 1px dashed #53617e;
+        border-radius: 12px;
+    }
+
+    [data-testid="stSidebar"]
+    [data-testid="stFileUploaderDropzoneInstructions"] span,
+    [data-testid="stSidebar"]
+    [data-testid="stFileUploaderDropzoneInstructions"] small {
+        color: #aebad3 !important;
+        -webkit-text-fill-color: #aebad3;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"],
+    [data-testid="stSidebar"] [data-testid="stFileChip"] {
         background: #202a40;
         color: #f7f9ff;
         border: 1px solid #34415d;
         border-radius: 10px;
     }
 
-    [data-testid="stFileUploaderFileName"] {
+    [data-testid="stFileUploaderFileName"],
+    [data-testid="stFileChipName"] {
+        color: #f7f9ff !important;
+        -webkit-text-fill-color: #f7f9ff;
         white-space: normal !important;
         overflow-wrap: anywhere;
         line-height: 1.25;
