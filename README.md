@@ -1,6 +1,6 @@
 # Corrective Course Q&A RAG System
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahmoudahmed2004/Project4.2-Corrective-RAG-System/blob/main/Corrective_RAG_Colab.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahmoudahmed2004/Corrective-RAG-System/blob/main/Corrective_RAG_Colab.ipynb)
 
 An end-to-end Corrective Retrieval-Augmented Generation application for asking
 questions about uploaded course materials. It loads PDF, DOCX, TXT, and CSV
@@ -79,8 +79,8 @@ Convert them to searchable PDFs before uploading.
 ### 1. Clone and create an environment
 
 ```bash
-git clone https://github.com/mahmoudahmed2004/Project4.2-Corrective-RAG-System.git
-cd Project4.2-Corrective-RAG-System
+git clone https://github.com/mahmoudahmed2004/Corrective-RAG-System.git
+cd Corrective-RAG-System
 python -m venv .venv
 ```
 
