@@ -457,6 +457,7 @@ if question:
         with st.chat_message("user"):
             st.markdown(question)
         with st.chat_message("assistant"):
+            result = None
             with st.status(
                 "Running verified retrieval…",
                 expanded=True,
@@ -476,14 +477,6 @@ if question:
                         state="complete",
                         expanded=False,
                     )
-                    render_assistant_result(result)
-                    st.session_state.messages.append(
-                        {
-                            "role": "assistant",
-                            "content": result.answer,
-                            "result": result,
-                        }
-                    )
                 except Exception as exc:
                     pipeline_status.update(
                         label="The request could not be completed",
@@ -493,3 +486,12 @@ if question:
                         "Gemini could not complete this request. Check the "
                         f"API key, model access, and free-tier quota. ({exc})"
                     )
+            if result is not None:
+                render_assistant_result(result)
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content": result.answer,
+                        "result": result,
+                    }
+                )
