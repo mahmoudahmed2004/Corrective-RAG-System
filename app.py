@@ -60,12 +60,32 @@ st.markdown(
         font-family: "Source Sans 3", sans-serif;
     }
 
+    header[data-testid="stHeader"] {
+        height: 0;
+        min-height: 0;
+        background: transparent;
+    }
+
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    #MainMenu {
+        display: none !important;
+    }
+
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 2rem;
+        padding-bottom: 7rem;
+    }
+
     h1, h2, h3, [data-testid="stHeadingWithActionElements"] {
         font-family: "Space Grotesk", sans-serif;
         letter-spacing: -0.035em;
+        color: var(--ink);
     }
 
     [data-testid="stSidebar"] {
+        width: 320px !important;
+        min-width: 320px !important;
         background: #121b2f;
         border-right: 1px solid #27334d;
     }
@@ -77,6 +97,52 @@ st.markdown(
     [data-testid="stSidebar"] .stCaption,
     [data-testid="stSidebar"] small {
         color: #aebad3 !important;
+    }
+
+    [data-testid="stSidebar"] input {
+        color: #f7f9ff !important;
+        -webkit-text-fill-color: #f7f9ff;
+        background: #0d1527;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] {
+        background: #0d1527;
+        border-radius: 14px;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stFileUploaderFile"] {
+        background: #202a40;
+        color: #f7f9ff;
+        border: 1px solid #34415d;
+        border-radius: 10px;
+    }
+
+    [data-testid="stFileUploaderFileName"] {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        line-height: 1.25;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stBaseButton-primary"] {
+        background: #e5484d;
+        color: #ffffff !important;
+        border-color: #e5484d;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stBaseButton-primary"]:hover {
+        background: #ce343a;
+        border-color: #ce343a;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
+        background: #202a40;
+        color: #ffffff !important;
+        border-color: #46516a;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
+        background: #2a3650;
+        border-color: #6a7897;
     }
 
     .hero-panel {
@@ -156,6 +222,88 @@ st.markdown(
         font-weight: 600;
     }
 
+    [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"],
+    [data-testid="stMainBlockContainer"] .stButton > button {
+        min-height: 3rem;
+        background: #ffffff;
+        color: #172033 !important;
+        -webkit-text-fill-color: #172033;
+        border: 1px solid #cbd5e6;
+        box-shadow: 0 4px 14px rgba(36,54,94,.05);
+    }
+
+    [data-testid="stMainBlockContainer"] [data-testid="stBaseButton-secondary"]:hover,
+    [data-testid="stMainBlockContainer"] .stButton > button:hover {
+        color: #233f9e !important;
+        -webkit-text-fill-color: #233f9e;
+        background: #eef2ff;
+        border-color: #94a6e7;
+    }
+
+    [data-testid="stStatusWidget"] {
+        background: #ffffff;
+        color: #172033;
+        border: 1px solid #d5deec;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(36,54,94,.05);
+    }
+
+    [data-testid="stStatusWidget"] p,
+    [data-testid="stStatusWidget"] summary {
+        color: #526079 !important;
+        -webkit-text-fill-color: #526079;
+    }
+
+    [data-testid="stChatMessage"] {
+        color: #172033;
+    }
+
+    [data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] p {
+        color: #172033 !important;
+        -webkit-text-fill-color: #172033;
+        unicode-bidi: plaintext;
+        text-align: start;
+    }
+
+    [data-testid="stBottom"] {
+        background: rgba(244,247,251,.96);
+        border-top: 1px solid #dce3f0;
+        backdrop-filter: blur(10px);
+    }
+
+    [data-testid="stChatInput"] {
+        background: #ffffff;
+        color: #172033;
+        border: 1px solid #b9c5da;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(36,54,94,.09);
+    }
+
+    [data-testid="stChatInput"] textarea {
+        color: #172033 !important;
+        -webkit-text-fill-color: #172033;
+        unicode-bidi: plaintext;
+        text-align: start;
+        caret-color: #3157d5;
+    }
+
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: #65718a !important;
+        -webkit-text-fill-color: #65718a;
+        opacity: 1;
+    }
+
+    [data-testid="stChatInputSubmitButton"] {
+        color: #ffffff !important;
+        background: #3157d5 !important;
+        border-radius: 10px !important;
+    }
+
+    [data-testid="stChatInputSubmitButton"]:disabled {
+        color: #7c879e !important;
+        background: #d5dbea !important;
+    }
+
     .stButton > button:focus-visible,
     textarea:focus-visible,
     input:focus-visible {
@@ -165,6 +313,21 @@ st.markdown(
 
     @media (prefers-reduced-motion: reduce) {
         * { scroll-behavior: auto !important; transition: none !important; }
+    }
+
+    @media (max-width: 768px) {
+        [data-testid="stSidebar"] {
+            width: min(320px, 85vw) !important;
+            min-width: min(320px, 85vw) !important;
+        }
+
+        [data-testid="stMainBlockContainer"] {
+            padding: 1rem 1rem 7rem;
+        }
+
+        [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] {
+            flex-direction: column;
+        }
     }
     </style>
     """,
