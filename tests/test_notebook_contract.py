@@ -1,3 +1,4 @@
+import ast
 import csv
 import json
 from pathlib import Path
@@ -40,6 +41,18 @@ def test_notebook_contract():
     )
     for token in forbidden_tokens:
         assert token not in text
+
+
+def test_python_notebook_cells_compile():
+    notebook = json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+
+    for cell in notebook["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        source = "".join(cell.get("source", []))
+        if source.lstrip().startswith(("%", "!")):
+            continue
+        ast.parse(source, filename=f"notebook-cell-{cell['id']}")
 
 
 def test_demo_course_is_present_and_useful():
