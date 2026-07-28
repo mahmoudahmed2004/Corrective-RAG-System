@@ -28,3 +28,13 @@ def test_readme_documents_required_workflows():
         "free-tier",
     ):
         assert required_detail in text
+
+
+def test_readme_documents_secret_only_local_setup():
+    text = README.read_text(encoding="utf-8")
+
+    assert "copy `.streamlit/secrets.toml.example`" in text
+    assert "restart Streamlit after changing the secret" in text
+    assert "password field" not in text
+    assert "enter or load the API key" not in text
+    assert "or a password input" not in text

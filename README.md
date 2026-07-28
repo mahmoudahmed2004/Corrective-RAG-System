@@ -108,9 +108,8 @@ Python 3.11 or a currently supported newer Python release is recommended.
 ### 2. Add the Gemini key
 
 Create a free Gemini API key in
-[Google AI Studio](https://aistudio.google.com/app/apikey). Either paste it into
-the password field in the application sidebar, or copy
-`.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and set:
+[Google AI Studio](https://aistudio.google.com/app/apikey). For local use, copy `.streamlit/secrets.toml.example`
+to `.streamlit/secrets.toml` and set:
 
 ```toml
 GEMINI_API_KEY = "your-real-key"
@@ -118,6 +117,9 @@ GEMINI_API_KEY = "your-real-key"
 
 The real `secrets.toml` file is ignored by Git. Never place a key in
 `app.py`, the notebook, a screenshot, or a commit.
+You must restart Streamlit after changing the secret so the application can
+load the new value. If the secret is missing, document processing remains
+available but the question input stays disabled.
 
 The default model is the stable `gemini-3.5-flash-lite`, chosen for fast,
 low-cost evaluation, rewriting, and grounded answers. A different compatible
@@ -130,8 +132,8 @@ python -m streamlit run app.py
 ```
 
 Open `http://localhost:8501`, upload the course files, click **Process
-Documents**, enter or load the API key, and ask a question. The first processing
-run downloads the embedding model and can take longer than later runs.
+Documents**, and ask a question. The first processing run downloads the
+embedding model and can take longer than later runs.
 
 ## Run on Google Colab
 
@@ -222,8 +224,9 @@ that the answer cites `course_faq.csv — row 7` or the matching overview conten
 
 ## Security and Privacy
 
-- The Gemini key is accepted through Streamlit Secrets, Colab Secrets, an
-  environment variable, or a password input. It is never displayed or committed.
+- The Gemini key is loaded through Streamlit Secrets. The Colab notebook copies
+  its Colab Secret into the runtime-only Streamlit secrets file. The key is never
+  displayed or committed.
 - Embeddings run locally with Hugging Face. However, the retrieved text supplied
   for evaluation and answer generation is sent to the configured Gemini API.
 - Uploaded files and Chroma collections are written only to a per-session
