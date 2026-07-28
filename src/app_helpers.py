@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import shutil
 import tempfile
+import time
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence
 
@@ -67,5 +68,16 @@ def reset_workspace(workspace: Path) -> None:
     target = Path(workspace).resolve()
     if target == target.parent:
         raise ValueError("Refusing to remove a filesystem root.")
-    if target.exists():
-        shutil.rmtree(target)
+    if not target.exists():
+        return
+
+    retry_delays = (0.0, 0.05, 0.1, 0.2)
+    for attempt, delay in enumerate(retry_delays):
+        if delay:
+            time.sleep(delay)
+        try:
+            shutil.rmtree(target)
+            return
+        except PermissionError:
+            if attempt == len(retry_delays) - 1:
+                raise
