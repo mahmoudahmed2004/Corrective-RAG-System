@@ -1,0 +1,9 @@
+question,answer,topic
+"Do I need programming experience?","No. Previous programming experience is helpful, but the course starts with Python basics and does not require it.","prerequisites"
+"What mathematics should I know?","Students should be comfortable with basic algebra. Probability and statistics are introduced during the course.","prerequisites"
+"How is the course graded?","Weekly labs are 25 percent, two quizzes are 20 percent, the midterm analysis is 20 percent, and the final team project is 35 percent.","assessment"
+"Which Python tools are used?","The course uses Python 3, Google Colab or Jupyter, NumPy, pandas, Matplotlib, Seaborn, and scikit-learn.","python tools"
+"What statistics topics are included?","The course introduces descriptive statistics and probability before applying them to data analysis and model evaluation.","statistics"
+"Can I complete the final project alone?","The normal final project is completed in a team of two or three students, and every member must explain their individual contribution.","project policy"
+"When are office hours?","Office hours are Tuesday from 3:00 PM to 5:00 PM in Lab B12 and Thursday from 7:00 PM to 8:00 PM online.","office hours"
+"Can I use the test set while tuning a model?","No. Train and test results must be reported separately, and the test set must not be used for model tuning.","model evaluation"

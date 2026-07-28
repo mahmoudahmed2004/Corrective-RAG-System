@@ -1,0 +1,28 @@
+Data Science Foundations — Course Overview
+
+Data Science Foundations is a twelve-week introductory course for students who
+want to learn how data can support practical decisions. The course begins with
+Python basics, NumPy, pandas, and data visualization. It then introduces
+descriptive statistics, probability, data cleaning, feature preparation, and
+the main ideas behind supervised and unsupervised machine learning.
+
+Students attend one lecture and one guided lab each week. Labs use Google Colab,
+so a powerful personal computer is not required. The recommended prerequisites
+are basic algebra and confidence using files and folders. Previous programming
+experience is helpful but not required.
+
+Assessment consists of weekly lab exercises worth 25 percent, two short quizzes
+worth 20 percent, a midterm analysis worth 20 percent, and a final team project
+worth 35 percent. The final project asks teams of two or three students to define
+a question, clean a dataset, compare at least two models, evaluate their results,
+and explain limitations. Every team member must describe their own contribution.
+
+The standard Python tools are Python 3, Jupyter or Google Colab, NumPy, pandas,
+Matplotlib, Seaborn, and scikit-learn. Students should report train and test
+results separately and must never use the test set to tune a model.
+
+Office hours are held on Tuesday from 3:00 PM to 5:00 PM in Lab B12 and online
+on Thursday from 7:00 PM to 8:00 PM. Questions about personal grades should be
+sent privately to the teaching team. Course materials may be discussed with
+classmates, but submitted code and written analysis must be the student's own
+unless the assignment is explicitly marked as group work.
