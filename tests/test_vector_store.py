@@ -5,6 +5,7 @@ from langchain_core.documents import Document
 from langchain_core.embeddings import DeterministicFakeEmbedding
 
 import src.vector_store as vector_store
+from src.app_helpers import reset_workspace
 
 
 def test_fingerprint_is_order_independent_and_changes_with_content(tmp_path):
@@ -87,3 +88,23 @@ def test_build_vector_store_rejects_empty_documents(tmp_path):
             tmp_path / "chroma",
             DeterministicFakeEmbedding(size=8),
         )
+
+
+def test_close_vector_store_releases_persistent_files(tmp_path):
+    workspace = tmp_path / "session"
+    documents = [
+        Document(
+            page_content="Office hours are Tuesday afternoon.",
+            metadata={"chunk_id": "chunk-office-hours"},
+        )
+    ]
+    store = vector_store.build_vector_store(
+        documents,
+        workspace / "chroma",
+        DeterministicFakeEmbedding(size=8),
+    )
+
+    vector_store.close_vector_store(store)
+    reset_workspace(workspace)
+
+    assert not workspace.exists()

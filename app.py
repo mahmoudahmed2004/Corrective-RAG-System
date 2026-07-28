@@ -22,6 +22,7 @@ from src.corrective_rag import (
 from src.ingestion import load_documents, split_documents
 from src.vector_store import (
     build_vector_store,
+    close_vector_store,
     create_embedding_model,
     fingerprint_files,
 )
@@ -220,8 +221,7 @@ def configured_secrets() -> dict:
 
 def clear_knowledge_state() -> None:
     workspace = st.session_state.get("workspace")
-    if workspace:
-        reset_workspace(Path(workspace))
+    vector_store = st.session_state.get("vector_store")
     for key in (
         "workspace",
         "vector_store",
@@ -232,6 +232,9 @@ def clear_knowledge_state() -> None:
     st.session_state.file_count = 0
     st.session_state.chunk_count = 0
     st.session_state.ingestion_issues = []
+    close_vector_store(vector_store)
+    if workspace:
+        reset_workspace(Path(workspace))
 
 
 def process_uploads(uploads) -> None:
@@ -240,6 +243,7 @@ def process_uploads(uploads) -> None:
         return
 
     candidate_workspace = new_session_workspace()
+    candidate_store = None
     upload_directory = candidate_workspace / "uploads"
     try:
         paths = save_uploaded_files(uploads, upload_directory)
@@ -261,23 +265,25 @@ def process_uploads(uploads) -> None:
             )
             raise ValueError(details or "No usable text was found.")
 
-        vector_store = build_vector_store(
+        candidate_store = build_vector_store(
             chunks,
             candidate_workspace / "chroma",
             get_embedding_model(),
         )
         previous_workspace = st.session_state.get("workspace")
+        previous_store = st.session_state.get("vector_store")
+        close_vector_store(previous_store)
+        if previous_workspace:
+            reset_workspace(Path(previous_workspace))
         st.session_state.workspace = str(candidate_workspace)
-        st.session_state.vector_store = vector_store
-        st.session_state.retriever = vector_store.as_retriever(
+        st.session_state.vector_store = candidate_store
+        st.session_state.retriever = candidate_store.as_retriever(
             search_kwargs={"k": RETRIEVAL_K}
         )
         st.session_state.file_fingerprint = fingerprint
         st.session_state.file_count = ingestion.files_processed
         st.session_state.chunk_count = len(chunks)
         st.session_state.ingestion_issues = ingestion.issues
-        if previous_workspace:
-            reset_workspace(Path(previous_workspace))
         st.sidebar.success(
             f"Indexed {ingestion.files_processed} file(s) into "
             f"{len(chunks)} chunks."
@@ -285,6 +291,7 @@ def process_uploads(uploads) -> None:
         for issue in ingestion.issues:
             st.sidebar.warning(f"{issue.filename}: {issue.message}")
     except Exception as exc:
+        close_vector_store(candidate_store)
         if candidate_workspace.exists():
             reset_workspace(candidate_workspace)
         st.sidebar.error(f"Documents were not indexed: {exc}")

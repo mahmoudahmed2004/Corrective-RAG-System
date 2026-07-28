@@ -61,3 +61,14 @@ def build_vector_store(
         ids=[str(chunk.metadata["chunk_id"]) for chunk in chunks],
         collection_metadata={"hnsw:space": "cosine"},
     )
+
+
+def close_vector_store(vector_store: Chroma | None) -> None:
+    """Release Chroma's persistent client and its open database files."""
+
+    if vector_store is None:
+        return
+    client = getattr(vector_store, "_client", None)
+    close = getattr(client, "close", None)
+    if callable(close):
+        close()
