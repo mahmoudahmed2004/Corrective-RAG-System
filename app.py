@@ -396,6 +396,34 @@ SESSION_DEFAULTS = {
 }
 
 
+def render_topbar() -> None:
+    st.markdown(
+        """
+        <div class="app-topbar">
+          <div class="assistant-identity">
+            <span class="assistant-mark" aria-hidden="true">C</span>
+            <span>Course AI</span>
+          </div>
+          <span class="grounded-label">Grounded in your files</span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_welcome_state() -> None:
+    st.markdown(
+        """
+        <section class="welcome-state">
+          <div class="welcome-mark" aria-hidden="true">C</div>
+          <h1>How can I help with your course?</h1>
+          <p>Ask anything from your uploaded materials.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 @st.cache_resource(show_spinner="Loading the local embedding model…")
 def get_embedding_model():
     return create_embedding_model()
@@ -539,39 +567,22 @@ def render_assistant_result(result: PipelineResult) -> None:
 
 
 initialize_state()
-
-st.markdown(
-    """
-    <div class="hero-panel">
-      <div class="hero-eyebrow">Project 4.2 · verified retrieval</div>
-      <div class="hero-copy">
-        Upload course material, ask a question, and inspect whether the system
-        answered directly or corrected the search first.
-      </div>
-      <div class="decision-rail" aria-label="Corrective RAG stages">
-        <span class="decision-step">01 RETRIEVE</span>
-        <span class="decision-arrow">→</span>
-        <span class="decision-step">02 VERIFY</span>
-        <span class="decision-arrow">→</span>
-        <span class="decision-step">03 CORRECT</span>
-        <span class="decision-arrow">→</span>
-        <span class="decision-step">04 ANSWER</span>
-      </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-st.title("Corrective Course Q&A")
-st.caption(
-    "Answers stay grounded in uploaded PDF, DOCX, TXT, and CSV material."
-)
+render_topbar()
+model_name = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip()
 
 with st.sidebar:
-    st.markdown("## Knowledge desk")
-    st.caption("Your files stay in a temporary session workspace.")
-    model_name = st.text_input(
-        "Gemini model",
-        value=os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL),
+    st.markdown(
+        '<div class="sidebar-brand"><span class="assistant-mark">C</span>'
+        '<strong>Course AI</strong></div>',
+        unsafe_allow_html=True,
+    )
+    if st.button("New chat", use_container_width=True):
+        st.session_state.messages = []
+        st.rerun()
+
+    st.markdown(
+        '<div class="sidebar-label">COURSE FILES</div>',
+        unsafe_allow_html=True,
     )
     if not resolve_api_key(configured_secrets()):
         st.warning(
@@ -579,9 +590,10 @@ with st.sidebar:
             "the app to enable questions."
         )
     uploads = st.file_uploader(
-        "Course files",
+        "Upload course files",
         type=["pdf", "docx", "txt", "csv"],
         accept_multiple_files=True,
+        label_visibility="collapsed",
     )
     if st.button(
         "Process documents",
@@ -604,22 +616,12 @@ with st.sidebar:
 api_key = resolve_api_key(configured_secrets())
 ready = bool(st.session_state.retriever is not None and api_key)
 
-st.markdown("### Try an example")
-example_columns = st.columns(len(EXAMPLE_QUESTIONS))
-for column, example in zip(example_columns, EXAMPLE_QUESTIONS):
-    if column.button(example, use_container_width=True):
-        st.session_state.pending_question = example
-
 if not st.session_state.messages:
-    st.markdown(
-        """
-        <div class="empty-state">
-          Start by processing course files in the sidebar. The trace will show
-          whether the answer came from the first retrieval or a corrected query.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    render_welcome_state()
+    example_columns = st.columns(len(EXAMPLE_QUESTIONS))
+    for column, example in zip(example_columns, EXAMPLE_QUESTIONS):
+        if column.button(example, use_container_width=True):
+            st.session_state.pending_question = example
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
