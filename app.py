@@ -356,6 +356,16 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+STYLE_PATH = Path(__file__).parent / "assets" / "chatgpt-theme.css"
+
+
+def load_ui_theme() -> None:
+    css = STYLE_PATH.read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+
+
+load_ui_theme()
+
 
 EVENT_LABELS = {
     "retrieval_1": "01 · Retrieving the first context set",

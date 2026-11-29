@@ -4,38 +4,51 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_TEXT = (ROOT / "app.py").read_text(encoding="utf-8")
+CSS_PATH = ROOT / "assets" / "chatgpt-theme.css"
 THEME_PATH = ROOT / ".streamlit" / "config.toml"
 
 
-def test_native_streamlit_theme_is_locked_to_light_palette():
+def test_native_streamlit_theme_matches_chat_palette():
     theme = tomllib.loads(THEME_PATH.read_text(encoding="utf-8"))["theme"]
 
     assert theme == {
         "base": "light",
-        "primaryColor": "#3157D5",
-        "backgroundColor": "#F4F7FB",
-        "secondaryBackgroundColor": "#FFFFFF",
-        "textColor": "#172033",
+        "primaryColor": "#10A37F",
+        "backgroundColor": "#FFFFFF",
+        "secondaryBackgroundColor": "#F7F7F8",
+        "textColor": "#202123",
         "font": "sans-serif",
     }
 
 
-def test_css_scopes_every_reported_contrast_region():
+def test_chat_theme_is_external_and_loaded_by_the_app():
+    assert (
+        'STYLE_PATH = Path(__file__).parent / "assets" / "chatgpt-theme.css"'
+        in APP_TEXT
+    )
+    assert "def load_ui_theme() -> None:" in APP_TEXT
+    assert 'STYLE_PATH.read_text(encoding="utf-8")' in APP_TEXT
+    assert CSS_PATH.is_file()
+
+
+def test_chat_theme_covers_required_components():
+    css = CSS_PATH.read_text(encoding="utf-8")
+
     for marker in (
-        'data-testid="stHeader"',
-        'data-testid="stToolbar"',
+        "--chat-green: #10a37f",
         'data-testid="stSidebar"',
-        'data-testid="stFileUploader"',
+        'data-testid="stSidebarCollapseButton"',
         'data-testid="stFileUploaderDropzone"',
-        'data-testid="stFileUploaderFileName"',
         'data-testid="stFileChip"',
-        'data-testid="stFileChipName"',
-        'data-testid="stBaseButton-secondary"',
-        'data-testid="stStatusWidget"',
         'data-testid="stChatMessage"',
+        'data-testid="stStatusWidget"',
         'data-testid="stBottom"',
         'data-testid="stChatInput"',
+        ".app-topbar",
+        ".welcome-state",
+        ".source-card",
         "unicode-bidi: plaintext",
-        "width: 320px",
+        "@media (max-width: 768px)",
+        "@media (prefers-reduced-motion: reduce)",
     ):
-        assert marker in APP_TEXT
+        assert marker in css
