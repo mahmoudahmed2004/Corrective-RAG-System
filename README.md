@@ -13,6 +13,9 @@ The project deliberately uses a small, explicit Python flow instead of a graph
 framework. That keeps the corrective decision easy to explain, test, and show in
 the Streamlit interface.
 
+The Streamlit interface uses a focused ChatGPT-style conversation, a compact
+course-file sidebar, example prompts, inline source cards, and an expandable corrective pipeline trace.
+
 ![Corrective RAG Streamlit interface](assets/streamlit-home.png)
 
 ## How Corrective RAG Works

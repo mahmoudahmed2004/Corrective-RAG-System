@@ -71,3 +71,14 @@ def test_gemini_key_is_secret_only():
     assert "manual_key" not in source
     assert "resolve_api_key(configured_secrets())" in source
     assert "Add GEMINI_API_KEY to .streamlit/secrets.toml" in source
+
+
+def test_answer_ui_keeps_sources_and_corrective_trace():
+    source = APP_PATH.read_text(encoding="utf-8")
+
+    assert 'class="source-card"' in source
+    assert 'class="source-index"' in source
+    assert 'st.expander("Pipeline details", expanded=False)' in source
+    assert 'label="Corrective retrieval complete"' in source
+    assert "html.escape(source.label)" in source
+    assert "render_assistant_result(result)" in source

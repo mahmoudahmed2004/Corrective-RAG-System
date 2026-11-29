@@ -38,3 +38,11 @@ def test_readme_documents_secret_only_local_setup():
     assert "password field" not in text
     assert "enter or load the API key" not in text
     assert "or a password input" not in text
+
+
+def test_readme_describes_the_focused_chat_interface():
+    text = README.read_text(encoding="utf-8")
+
+    assert "focused ChatGPT-style conversation" in text
+    assert "inline source cards" in text
+    assert "expandable corrective pipeline trace" in text
